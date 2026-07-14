@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>자미두수 명반 분석 — 紫微斗數</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%AF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>紫微斗數 <span>자미두수 명반 분석</span></h1>
+  <p class="tagline">생년월일시로 명반을 세우고, 별(星)·사화(四化)·궁위(宮位)를 근거로 구체적으로 풀이합니다.</p>
+</header>
+
+<main>
+  <!-- 기본 정보 입력 -->
+  <section class="card" id="input-card">
+    <h2>기본 정보</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label>양력 / 음력</label>
+        <div class="radio-row">
+          <label><input type="radio" name="cal" value="solar" checked> 양력</label>
+          <label><input type="radio" name="cal" value="lunar"> 음력</label>
+          <label class="leap"><input type="checkbox" id="leap-month"> 윤달</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="birth-date">생년월일</label>
+        <input type="date" id="birth-date" value="1981-09-10" min="1901-01-01" max="2099-12-31">
+      </div>
+      <div class="field">
+        <label for="birth-time">태어난 시각</label>
+        <input type="time" id="birth-time" value="00:30">
+        <div class="radio-row small">
+          <label><input type="checkbox" id="time-unknown"> 시각 모름 →</label>
+          <select id="time-slot" disabled>
+            <option>새벽</option><option>오전</option><option>오후</option><option>밤</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>성별</label>
+        <div class="radio-row">
+          <label><input type="radio" name="gender" value="남" checked> 남</label>
+          <label><input type="radio" name="gender" value="여"> 여</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="birth-city">태어난 곳</label>
+        <input type="text" id="birth-city" value="대구" placeholder="예: 서울, 대구, 부산…">
+        <small>주요 도시는 진태양시(경도) 보정이 적용됩니다.</small>
+      </div>
+    </div>
+
+    <h2>분석 요청 사항 <small>— 원하는 항목을 클릭 (미선택 시 전체 분석)</small></h2>
+    <div class="chips">
+      <button class="chip" data-key="all">전체 분석</button>
+      <button class="chip" data-key="frame">① 명반의 뼈대 (명궁·오행국·생년사화)</button>
+      <button class="chip" data-key="personality">② 타고난 성격 (겉과 속·강약점)</button>
+      <button class="chip" data-key="past">③ 과거 — 대한 흐름 복기</button>
+      <button class="chip" data-key="present">④ 현재 대한의 주제·기회·함정</button>
+      <button class="chip" data-key="future">⑤ 미래 두 대한과 결실기</button>
+      <button class="chip" data-key="details">⑥ 재물·건강·자식·배우자운</button>
+      <button class="chip" data-key="timing">⑦ 조심할 시기와 결정 (계약·투자·이직)</button>
+    </div>
+
+    <button id="analyze-btn">명반 세우고 분석하기</button>
+  </section>
+
+  <!-- 명반 -->
+  <section class="card hidden" id="chart-wrap">
+    <div id="chart"></div>
+  </section>
+
+  <!-- 리포트 -->
+  <section class="card hidden" id="report"></section>
+</main>
+
+<footer>
+  <p>본 분석은 자미두수 고전 배성법(안성결)을 코드로 구현한 참고용 풀이입니다.
+  절기 경계·야자시·윤달 처리는 유파에 따라 결과가 달라질 수 있으며, 중요한 결정은 전문가 상담과 병행하세요.</p>
+</footer>
+
+<script src="js/lunar.js"></script>
+<script src="js/ziwei.js"></script>
+<script src="js/texts.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

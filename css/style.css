@@ -1,0 +1,150 @@
+/* 자미두수 명반 분석 — 다크 골드 테마 */
+:root {
+  --bg: #0e0f14;
+  --card: #171923;
+  --card-2: #1e2130;
+  --line: #2c3044;
+  --gold: #d4af6a;
+  --gold-dim: #a8894f;
+  --text: #e8e6df;
+  --muted: #9a97a8;
+  --red: #e06c6c;
+  --green: #7fbf7f;
+  --blue: #7ea6d9;
+  --purple: #b48ed9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  line-height: 1.75;
+}
+header { text-align: center; padding: 48px 16px 24px; }
+header h1 { font-size: 2.2rem; color: var(--gold); letter-spacing: .35em; }
+header h1 span { display: block; font-size: 1rem; letter-spacing: .5em; color: var(--muted); margin-top: 6px; }
+.tagline { color: var(--muted); margin-top: 12px; font-size: .95rem; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.hidden { display: none; }
+
+h2 { color: var(--gold); font-size: 1.15rem; margin: 18px 0 12px; }
+h2:first-child { margin-top: 0; }
+h2 small { color: var(--muted); font-weight: normal; font-size: .8rem; }
+
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.field label { display: block; color: var(--muted); font-size: .85rem; margin-bottom: 6px; }
+.field input[type="date"], .field input[type="time"], .field input[type="text"], .field select {
+  width: 100%; padding: 10px 12px; background: var(--card-2);
+  border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: 1rem;
+  color-scheme: dark;
+}
+.field small { color: var(--muted); font-size: .75rem; }
+.radio-row { display: flex; gap: 16px; align-items: center; padding: 8px 0; }
+.radio-row.small { font-size: .85rem; gap: 8px; margin-top: 6px; }
+.radio-row label { color: var(--text); font-size: .95rem; margin: 0; display: flex; align-items: center; gap: 6px; }
+.radio-row .leap { color: var(--muted); }
+.radio-row select { width: auto; padding: 6px 10px; }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--gold); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+.chip {
+  background: var(--card-2); color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 9px 16px; font-size: .88rem; cursor: pointer;
+  font-family: inherit; transition: all .15s;
+}
+.chip:hover { border-color: var(--gold-dim); color: var(--text); }
+.chip.on { background: rgba(212,175,106,.15); border-color: var(--gold); color: var(--gold); }
+
+#analyze-btn {
+  width: 100%; padding: 15px; font-size: 1.1rem; cursor: pointer;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+  color: #14120c; border: none; border-radius: 10px;
+  font-family: inherit; font-weight: 700; letter-spacing: .15em;
+}
+#analyze-btn:hover { filter: brightness(1.1); }
+
+/* ---------- 명반 그리드 ---------- */
+#chart {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, minmax(150px, auto));
+  gap: 6px;
+}
+.cell {
+  background: var(--card-2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px;
+  display: flex; flex-direction: column; min-height: 150px;
+  position: relative;
+}
+.cell.ming { border-color: var(--gold); box-shadow: 0 0 12px rgba(212,175,106,.25) inset; }
+.cell.current-dx { outline: 2px dashed rgba(126,166,217,.5); outline-offset: -4px; }
+.cell-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 4px; margin-bottom: 6px; }
+.gz { color: var(--gold-dim); font-size: .8rem; }
+.pname { color: var(--gold); font-size: .82rem; font-weight: 700; }
+.pname .shen { color: var(--purple); font-style: normal; margin-left: 3px; font-size: .75rem; }
+.stars { flex: 1; display: flex; flex-wrap: wrap; gap: 3px 8px; align-content: flex-start; }
+.star { font-size: .85rem; }
+.star.main { color: var(--text); font-weight: 700; }
+.star.minor { color: var(--muted); font-size: .76rem; }
+.sh {
+  font-style: normal; font-size: .68rem; border-radius: 4px; padding: 0 4px; margin-left: 2px;
+  vertical-align: super;
+}
+.sh-화록 { background: rgba(127,191,127,.2); color: var(--green); }
+.sh-화권 { background: rgba(126,166,217,.2); color: var(--blue); }
+.sh-화과 { background: rgba(180,142,217,.2); color: var(--purple); }
+.sh-화기 { background: rgba(224,108,108,.25); color: var(--red); }
+.dx-age { color: var(--muted); font-size: .72rem; text-align: right; }
+
+.center {
+  background: radial-gradient(ellipse at center, #1c1f2e 0%, var(--card-2) 100%);
+  border: 1px solid var(--gold-dim); border-radius: 8px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 16px; gap: 8px;
+}
+.center h2 { letter-spacing: .5em; margin: 0; }
+.center p { font-size: .85rem; color: var(--muted); }
+.center p b { color: var(--gold); }
+.sihua-line { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; color: var(--text) !important; }
+.pillars small { display: block; font-size: .7rem; }
+
+/* ---------- 리포트 ---------- */
+.notes {
+  background: rgba(224,108,108,.08); border: 1px solid rgba(224,108,108,.3);
+  border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: .88rem;
+}
+.notes ul { margin: 6px 0 0 18px; color: var(--muted); }
+.report-sec { border-top: 1px solid var(--line); padding: 22px 0; }
+.report-sec:first-of-type { border-top: none; padding-top: 4px; }
+.report-sec h3 { color: var(--gold); font-size: 1.2rem; margin-bottom: 14px; }
+.report-sec h4 { color: var(--text); margin: 16px 0 8px; font-size: 1rem; border-left: 3px solid var(--gold-dim); padding-left: 10px; }
+.report-sec p { margin: 10px 0; font-size: .95rem; }
+.report-sec ul { margin: 8px 0 8px 20px; }
+.report-sec li { margin: 6px 0; font-size: .93rem; }
+.report-sec b { color: var(--gold); }
+.warn { color: var(--red); }
+.warn b { color: var(--red); }
+.badge-line { color: var(--blue); font-size: .9rem; }
+.dx { background: var(--card-2); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+.dx h4 { margin-top: 0; border-left-color: var(--blue); }
+
+footer { text-align: center; padding: 24px 16px 48px; color: var(--muted); font-size: .78rem; max-width: 760px; margin: 0 auto; }
+
+@media (max-width: 720px) {
+  #chart { grid-template-rows: repeat(4, minmax(110px, auto)); gap: 4px; }
+  .cell { min-height: 110px; padding: 5px 6px; }
+  .star { font-size: .72rem; }
+  .star.minor { font-size: .62rem; }
+  .center h2 { font-size: .95rem; }
+  .center p { font-size: .62rem; }
+  .pname, .gz { font-size: .62rem; }
+}
